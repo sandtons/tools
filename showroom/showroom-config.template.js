@@ -1,0 +1,5 @@
+
+/* the showroom never sends anything: every call to the site's API answers "ok" */
+(function(){const f=window.fetch;window.fetch=function(u,o){if(String(u).indexOf('/wp-json/')>-1)return new Promise(r=>setTimeout(()=>r(new Response('{"ok":true}',{status:200,headers:{'Content-Type':'application/json'}})),300));return f.apply(this,arguments);};})();
+window.SANDTONS_TOOLS_CONFIG={"img": "img/", "mock": true, "privacy": "/privacy-policy/", "tools": {"beckham": {"data": @@data/beckham-rates.json@@}, "visa": {"data": @@data/visa-data.json@@}, "cost": {"data": @@data/cost-data.json@@}, "mortgage": {"data": @@data/mortgage-data.json@@}, "buying": {"data": @@data/buying-data.json@@}, "transfer": {"data": @@data/transfer-data.json@@}, "rental": {"data": @@data/rental-data.json@@}, "fms": {"data": @@data/fms-data.json@@}}};
+window.MSP_CONFIG={"rest": "/wp-json/msp/v1/", "img": "img/", "page": "/my-spain-plan/", "callUrl": "https://scheduler.zoom.us/sandtons/spain-made-simple", "privacy": "/privacy-policy/"};

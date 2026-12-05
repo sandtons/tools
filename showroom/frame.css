@@ -1,0 +1,31 @@
+
+html,body{margin:0;background:#fff;color:#2B1A14;font:15px/1.5 Arial,Helvetica,sans-serif}
+.fsite{display:flex;align-items:center;gap:22px;padding:14px 20px;border-bottom:1px solid #E6D7CB}
+.fsite b{font-family:Montserrat,Arial,sans-serif;font-weight:800;letter-spacing:3px;color:#441106;font-size:19px}
+.fsite span{font-size:14px;color:#441106}.fsite .sp{flex:1}
+.fsite .cta{background:#E8701A;color:#fff;padding:9px 14px;font-weight:700;font-size:14px}
+@media (max-width:760px){.fsite span:not(.cta):not(.sp){display:none}}
+.fpage{padding:20px}
+.pghero{position:relative;background:#441106 center/cover no-repeat;color:#fff;padding:56px 36px 44px;margin:0 0 22px}
+.pghero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(68,17,6,.88),rgba(68,17,6,.35))}
+.pghero>*{position:relative}
+.pghero .k{font-size:12px;font-weight:700;letter-spacing:3px;color:#E8701A;margin:0 0 8px}
+.pghero h1{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:clamp(30px,5vw,50px);line-height:1.05;margin:0 0 10px;text-transform:uppercase}
+.pghero p{margin:0 0 20px;max-width:620px;font-size:17px}
+.pghero .bt{display:flex;gap:12px;flex-wrap:wrap}
+.pghero .bt a{font-weight:700;font-size:16px;padding:14px 22px;text-decoration:none;cursor:pointer}
+.pghero .b1{background:#E8701A;color:#fff}.pghero .b2{border:2px solid #fff;color:#fff}
+.pgintro{max-width:760px;margin:0 0 22px;color:#441106}.pgintro h2{font-family:Montserrat,Arial,sans-serif;font-size:26px;margin:0 0 8px;text-transform:uppercase}
+.pgcode{display:inline-block;background:#E8701A;color:#fff;font-size:11px;font-weight:700;letter-spacing:1px;padding:3px 8px;margin:0 0 10px}
+.pgcompact{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;border-left:6px solid #E8701A;background:#FBF6F2;padding:20px 24px;margin:22px 0}
+.pgcompact h3{margin:0 0 4px;font-size:22px;color:#441106}.pgcompact p{margin:0;color:#6B4A3C}
+.pgcompact a{background:#E8701A;color:#fff;font-weight:700;padding:12px 20px;text-decoration:none;cursor:pointer}
+.pgover{color:#6B4A3C;max-width:760px}.pgover h2{color:#441106;font-size:22px;margin:0 0 6px}
+@media (max-width:600px){.pghero{padding:40px 20px 32px}}
+.fcrumb{font-size:12px;color:#6F6F6F;margin:0 0 14px}
+.fhero{background:linear-gradient(90deg,rgba(68,17,6,.92),rgba(68,17,6,.6)),url(img/MSP-08-spare-nerja-aerial.jpg) center/cover;color:#fff;padding:48px 34px}
+.fhero p.k{font-size:13px;font-weight:700;letter-spacing:3px;color:#E8701A;margin:0 0 8px}
+.fhero h1{font-family:Montserrat,Arial,sans-serif;font-size:clamp(28px,5vw,48px);font-weight:800;margin:0 0 10px;text-transform:uppercase;line-height:1.05}
+.fhero p{margin:0 0 20px;color:#F3DDCF}
+.fbtn{background:#E8701A;color:#fff;border:0;border-radius:0;padding:13px 18px;font:700 16px Arial,sans-serif;cursor:pointer;margin:0 8px 10px 0}
+.ffill{height:420px;border-top:1px solid #ECE3DB;margin-top:20px;padding:20px 0;color:#9a8a80;font-size:14px}

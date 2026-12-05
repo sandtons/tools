@@ -1,0 +1,31 @@
+# A tagged release (for example v1.4.0) builds the plugin zip and attaches it to the GitHub release.
+# The live site installs a release only when someone presses Install in Settings > Sandtons Tools (after Brian's approval);
+# installing an older release there is the rollback.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build the plugin
+        run: node scripts/build-plugin.mjs --version "${GITHUB_REF_NAME#v}"
+      - name: Check the Showroom still builds
+        run: node scripts/build-showroom.mjs
+      - name: Zip
+        run: cd dist && zip -r -q "sandtons-tools-${GITHUB_REF_NAME}.zip" sandtons-tools
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/sandtons-tools-${{ github.ref_name }}.zip
+          generate_release_notes: true

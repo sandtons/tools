@@ -100,6 +100,14 @@ function sandtons_tools_copy_assets( $from, $to ) {
 			$rel  = ltrim( str_replace( '\\', '/', substr( $f->getPathname(), strlen( $from ) ) ), '/' );
 			$dest = $to . $rel;
 			wp_mkdir_p( dirname( $dest ) );
+			if ( 'css' === $ext && 0 === strpos( $rel, 'core/' ) ) {
+				/* the stylesheet's url(img/...) is right in the Showroom; from core/ it must go one folder up (same as the plugin build) */
+				$css = preg_replace( '#url\((["\']?)img/#', 'url($1../img/', (string) file_get_contents( $f->getPathname() ) );
+				if ( false !== file_put_contents( $dest, $css ) ) {
+					$n++;
+				}
+				continue;
+			}
 			if ( copy( $f->getPathname(), $dest ) ) {
 				$n++;
 			}

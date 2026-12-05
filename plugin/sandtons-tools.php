@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Sandtons Tools
  * Description: The 17 Sandtons tools (15 service tools, Find My Spain and My Spain Plan), placed with [sandtons_tool id="..."]. The tool code comes from the sandtons/tools repository; nothing is edited in WordPress.
- * Version: 0.1.0
+ * Version: 0.1.1
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Author: Jay Painter
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SANDTONS_TOOLS_VERSION', '0.1.0' );
+define( 'SANDTONS_TOOLS_VERSION', '0.1.1' );
 define( 'SANDTONS_TOOLS_FILE', __FILE__ );
 define( 'SANDTONS_TOOLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SANDTONS_TOOLS_URL', plugin_dir_url( __FILE__ ) );

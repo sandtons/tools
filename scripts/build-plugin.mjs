@@ -22,6 +22,13 @@ cpSync(join(ROOT, 'plugin'), OUT, { recursive: true });
 for (const folder of ['core', 'tools', 'data', 'img']) {
   cpSync(join(ROOT, folder), join(OUT, 'assets', folder), { recursive: true });
 }
+// The tool stylesheet points at its images as url(img/...), which is right in the Showroom (the CSS sits inside the page next to img/).
+// In the plugin the stylesheet is the file assets/core/sandtons-tools.css, so the same address must go one folder up.
+{
+  const cssFile = join(OUT, 'assets', 'core', 'sandtons-tools.css');
+  const css = readFileSync(cssFile, 'utf8');
+  writeFileSync(cssFile, css.replace(/url\((['"]?)img\//g, 'url($1../img/'), 'utf8');
+}
 if (version) {
   const main = join(OUT, 'sandtons-tools.php');
   let php = readFileSync(main, 'utf8');
